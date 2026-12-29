@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     whatsapp_app_secret: str = ""
     whatsapp_api_version: str = "v23.0"
     verify_token: str = ""
+    cron_secret: str = ""
 
 
 settings = Settings()

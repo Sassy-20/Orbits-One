@@ -3,8 +3,8 @@ import httpx
 from app.config import settings
 
 
-def send_text(to: str, body: str) -> None:
-    """User ko WhatsApp par text message bhejta hai."""
+def send_text(to: str, body: str) -> bool:
+    """User ko WhatsApp par text bhejta hai. Gaya to True, nahi gaya to False."""
     url = (
         f"https://graph.facebook.com/{settings.whatsapp_api_version}"
         f"/{settings.whatsapp_phone_id}/messages"
@@ -20,5 +20,8 @@ def send_text(to: str, body: str) -> None:
         r = httpx.post(url, json=payload, headers=headers, timeout=15)
         if r.status_code >= 400:
             print("WhatsApp send error:", r.status_code, r.text)
+            return False
+        return True
     except httpx.HTTPError as e:
         print("WhatsApp network error:", e)
+        return False

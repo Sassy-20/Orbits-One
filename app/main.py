@@ -2,12 +2,13 @@ from fastapi import Depends, FastAPI
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.routes import webhook
+from app.routes import reminders, webhook
 from app.schemas import ChatRequest, ChatResponse
 from app.services.gemini import ask_agent
 
 app = FastAPI(title="WhatsApp AI Bot")
 app.include_router(webhook.router)
+app.include_router(reminders.router)
 
 
 @app.get("/")
